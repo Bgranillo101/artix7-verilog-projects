@@ -1,3 +1,5 @@
+`timescale 1ns / 1ps
+
 module multiplier_board_top #(parameter DB = 20) (
     input CLK100MHZ, 
     input [15:0] SW, 

@@ -1,3 +1,5 @@
+`timescale 1ns / 1ps
+
 module signed_multiplier (
     input         clk,
     input         reset,

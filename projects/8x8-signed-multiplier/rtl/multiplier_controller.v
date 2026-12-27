@@ -1,3 +1,5 @@
+`timescale 1ns / 1ps
+
 module multiplier_controller (
     input clk, reset, start, q0, last,
     output load, step, add, done, busy,

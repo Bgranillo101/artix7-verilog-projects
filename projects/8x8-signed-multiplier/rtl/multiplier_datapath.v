@@ -1,3 +1,4 @@
+`timescale 1ns / 1ps
 
 module multiplier_datapath (
     input             clk,

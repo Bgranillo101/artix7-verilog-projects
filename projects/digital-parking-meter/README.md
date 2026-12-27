@@ -7,7 +7,7 @@ FSM + datapath digital parking meter with debounced button/switch inputs, 1-seco
 - **`rtl/parking_meter_top.v`**: Top-level integration (`ONE_SEC`, `REFRESH`, `DB` parameters).
 - **`rtl/input_module.v`**: Uses [`common/rtl/debouncer.v`](../../common/rtl/debouncer.v) (`clk` port) and rising-edge pulse generators.
 - **`rtl/controller.v`**: FSM handling idle flashing, 1-second decrement, button add, and 15-second preset load.
-- **`rtl/datapath.v`** & **`rtl/cla4.v`**: 10-bit time counter (`0..999`) with `OFLOW` saturation flag.
+- **`rtl/datapath.v`** & **`rtl/cla4.v`**: 10-bit time counter (`0..999`) with `OFLOW` saturation flag and `parameter USE_CLA = 0` (`0` = RCA, `1` = `cla16`).
 - **Display**: Uses [`common/rtl/bin2bcd.v`](../../common/rtl/bin2bcd.v) (double-dabble) and [`common/rtl/sevenseg.v`](../../common/rtl/sevenseg.v) (active-low 7-segment driver).
 
 ## Post-Route Area-Delay Tradeoff (@ 100 MHz)
