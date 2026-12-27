@@ -1,97 +1,90 @@
-# Artix-7 Verilog Projects (`xc7a100tcsg324-1`)
+<p align="center">
+  <img src="docs/assets/hero_banner.png" alt="Artix-7 FPGA & Verilog Portfolio" width="100%">
+</p>
 
-[![RTL Lint & Simulation](https://github.com/Bgranillo101/artix7-verilog-projects/actions/workflows/ci.yml/badge.svg)](https://github.com/Bgranillo101/artix7-verilog-projects/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+<p align="center">
+  <a href="https://github.com/Bgranillo101/artix7-verilog-projects/actions/workflows/ci.yml">
+    <img src="https://github.com/Bgranillo101/artix7-verilog-projects/actions/workflows/ci.yml/badge.svg" alt="RTL Lint & Simulation">
+  </a>
+  <img src="https://img.shields.io/badge/FPGA-Artix--7%20(xc7a100tcsg324--1)-0ea5e9" alt="Artix-7">
+  <img src="https://img.shields.io/badge/Toolchain-Vivado%202025.1%20%7C%20iverilog-10b981" alt="Toolchain">
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-6366f1" alt="MIT License">
+  </a>
+</p>
 
-Synthesizable Verilog RTL designs and self-checking verification suites targeting the **Digilent Nexys A7-100T** (AMD Artix-7 `xc7a100tcsg324-1`), implemented in **AMD Vivado 2025.1** and verified in CI with **Icarus Verilog (`iverilog -Wall` / `vvp`)**.
+**Custom digital circuits written in Verilog that run directly on an AMD Artix-7 FPGA chip** — think designing actual hardware logic instead of writing software. Every project is tested on a physical **Digilent Nexys A7-100T** board and verified automatically on every push via **14 self-checking testbenches** in GitHub Actions CI.
 
 ---
 
-## Quick Start
+## Performance at a Glance
+
+<p align="center">
+  <img src="docs/assets/benchmark_chart.png" alt="FPGA Post-Route Performance Benchmarks" width="100%">
+</p>
+
+<details>
+<summary><b>Full Post-Route Timing & Utilization Table (Vivado 2025.1, xc7a100tcsg324-1)</b></summary>
+
+| Project / Architecture | Target Clock | fMax (MHz) | WNS / Slack | LUTs | Notes |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **8×8 Signed Multiplier** | 100 MHz (10 ns) | **264.831** | **+6.224 ns** | 71 | 148 FFs, 18 `CARRY4`, **0 DSPs**, 9-cycle latency |
+| **60-Bit VWCSA Adder** | 100 MHz (10 ns) | **145.307** | **+3.118 ns** | 120 | 8 variable-width stages (`4..11` bits) |
+| **60-Bit CSA Adder** | 100 MHz (10 ns) | 138.045 | +2.756 ns | 115 | 15 uniform 4-bit stages |
+| **60-Bit CBA Adder** | 100 MHz (10 ns) | 97.295 | -0.278 ns | 148 | Passes 11 ns constraint with **+0.161 ns WNS** |
+| **Parking Meter (CLA)** | 100 MHz (10 ns) | >100 | +4.3389 ns | 34 | Parameterized `USE_CLA=1` (`cla16`) |
+| **Parking Meter (RCA)** | 100 MHz (10 ns) | >100 | +4.131 ns | 33 | Parameterized `USE_CLA=0` (`CARRY4`) |
+
+</details>
+
+---
+
+## Projects
+
+| Project | What It Does (Plain English) | Key Engineering & Verification |
+| :--- | :--- | :--- |
+| **[8×8 Signed Multiplier](projects/8x8-signed-multiplier/README.md)** | Multiplies signed numbers (`-128..127`) in **9 clock cycles** using only basic logic gates—zero dedicated DSP math blocks. | 3-state ASM controller, shared 16-bit adder, 2-FF debounced inputs; **266 core ops + 12 board checks** (`0` errors). |
+| **[60-Bit High-Speed Adders](projects/60bit-high-speed-adders/README.md)** | Benchmarks **3 hardware architectures** for adding huge 60-bit numbers to find which runs fastest on real silicon. | Registered CBA, CSA, and VWCSA wrappers; **40 clocked checks** + **12 post-route `.rpt` files** archived in [`reports/`](projects/60bit-high-speed-adders/reports). |
+| **[Digital Parking Meter](projects/digital-parking-meter/README.md)** | Real-time countdown timer with debounced buttons, overflow LED, and a 4-digit 7-segment display. | `USE_CLA` parameterized datapath (`RCA` vs. `CLA`), double-dabble BCD, **5 self-checking testbenches**. |
+| **[Foundational Blocks](projects/ripple-adder-subtractor/README.md)** | Core 4-bit structural arithmetic ([Adder/Subtractor](projects/ripple-adder-subtractor/README.md)) and [Combinational Logic](projects/combinational-logic/README.md) building blocks. | **1,032 exhaustive test vectors** (`512 + 512 + 8`) with zero-error self-checking assertions. |
+
+---
+
+## Hardware & Simulation Gallery
+
+| 8×8 Multiplier Waveform | 60-Bit Adders (`tb_top60`) | Nexys A7-100T Hardware |
+| :---: | :---: | :---: |
+| ![Multiplier Waveform](docs/assets/lab5_multiplier_waveform.png) | ![60-Bit Adders Waveform](docs/assets/lab4_top60_waveform.png) | ![Board Demo](docs/assets/lab5_board_demo.png) |
+
+---
+
+## Run It Yourself
 
 ```bash
-# Lint all RTL & testbenches (zero-warning policy) and run all 14 self-checking testbenches
+# Lint all RTL (iverilog -Wall, 0 warnings) + run all 14 self-checking testbenches
 make all
-
-# Or run individual project suites
-make test-lab5   # 8x8 Signed Multiplier (266 core ops + 12 board-top checks)
-make test-lab4   # 60-bit High-Speed Adders (CBA, CSA, VWCSA + 60-bit registered wrappers)
-make test-lab3   # Digital Parking Meter (RCA & CLA parity + FSM + debounce + 7-seg)
 ```
 
-For reproducible non-project Vivado CLI synthesis, place-and-route, and report generation:
+<details>
+<summary><b>Vivado CLI Build & Repository Map</b></summary>
 
 ```bash
+# Non-project Vivado batch synthesis, place-and-route, and report generation
 vivado -mode batch -source scripts/vivado_build.tcl \
   -tclargs multiplier_board_top projects/8x8-signed-multiplier/xdc/Nexys-A7-100T-Master.xdc build/lab5 \
   common/rtl/debouncer.v projects/8x8-signed-multiplier/rtl/*.v
 ```
 
----
-
-## Post-Route FPGA Benchmark Summary (`xc7a100tcsg324-1`, Vivado 2025.1)
-
-### 1. [8×8 Signed Shift-and-Add Multiplier](projects/8x8-signed-multiplier/README.md) (@ 10 ns Constraint)
-*Single shared 16-bit accumulation adder, 3-state ASM controller, 0 DSP slices, 9-cycle latency.*
-
-| Metric | Post-Route Result |
-| :--- | :--- |
-| **fMax** | **264.831 MHz** (+6.224 ns WNS) |
-| **Utilization** | 71 LUTs / 148 FFs / 18 `CARRY4` / 0 DSPs |
-| **Verification** | `tb_signed_multiplier` (266 ops: directed, corner `-128 × -128`, 200 random, protocol/reset) + `tb_board_top` (12 bouncing-button checks) |
-
-### 2. [60-Bit High-Speed Adders](projects/60bit-high-speed-adders/README.md) (@ 10 ns Constraint)
-*Registered 60-bit architecture comparison; all 12 post-route `.rpt` files archived in [`projects/60bit-high-speed-adders/reports/`](projects/60bit-high-speed-adders/reports).*
-
-| Architecture | fMax (MHz) | LUTs | WNS @ 10 ns (ns) | Notes |
-| :--- | :---: | :---: | :---: | :--- |
-| **Carry Bypass Adder (CBA)** | 97.295 | 148 | -0.278 | Passes at 11 ns with **+0.161 ns WNS** |
-| **Carry Select Adder (CSA)** | 138.045 | 115 | +2.756 | 15 uniform 4-bit stages |
-| **Variable-Width CSA (VWCSA)** | 145.307 | 120 | +3.118 | 8 stages (widths `4..11`), fastest architecture |
-
-### 3. [Digital Parking Meter](projects/digital-parking-meter/README.md) (@ 100 MHz / 10 ns)
-*Parameterized `USE_CLA` datapath (`0` = RCA via `CARRY4`, `1` = 16-bit hierarchical CLA), 2-FF debounced inputs, 1s timer, multiplexed 7-segment display.*
-
-| Variant | LUTs | Slack (ns) | Notes |
-| :--- | :---: | :---: | :--- |
-| **RCA (`USE_CLA=0`)** | 33 | 4.131 | Maps directly to Artix-7 dedicated `CARRY4` chain |
-| **CLA (`USE_CLA=1`)** | 34 | 4.3389 | General-purpose LUT routing for 10-bit width |
-
----
-
-## Foundational Building Blocks
-
-| Project | Top Module(s) | Shared IP Used | Verification |
-| :--- | :--- | :--- | :--- |
-| [Ripple Adder & Subtractor](projects/ripple-adder-subtractor/README.md) | `rca_4bit`, `subtractor_4bit` | `common/rtl/full_adder.v` | `tb_rca_4bit` (512/512), `tb_subtractor_4bit` (512/512) |
-| [Combinational Logic](projects/combinational-logic/README.md) | `FourFunctions` | — | `tb_FourFunctions` (8/8 vectors) |
-
----
-
-## Repository Structure
-
 ```text
 artix7-verilog-projects/
-├── Makefile                        # Unified lint + simulation runner (make all)
-├── LICENSE                         # MIT License
-├── .github/workflows/ci.yml        # GitHub Actions CI (iverilog -Wall + vvp)
-├── scripts/vivado_build.tcl        # Non-project Vivado CLI build & report script
+├── Makefile                        # One-command lint + simulation (make all)
+├── .github/workflows/ci.yml        # Automated CI (iverilog -Wall + vvp)
+├── scripts/vivado_build.tcl        # Reproducible Vivado CLI build & .rpt generator
 ├── common/
-│   ├── rtl/                        # debouncer.v, sevenseg.v, bin2bcd.v, full_adder.v
+│   ├── rtl/                        # Reusable IP: debouncer, sevenseg, bin2bcd, full_adder
 │   └── constraints/                # Nexys-A7-100T-Master.xdc
-├── projects/
-│   ├── 8x8-signed-multiplier/      # Flagship: 264.8 MHz signed shift-add multiplier
-│   ├── 60bit-high-speed-adders/    # Flagship: CBA, CSA, VWCSA + 12 post-route .rpt
-│   ├── digital-parking-meter/      # Flagship: FSM + datapath (USE_CLA parameterized)
-│   ├── ripple-adder-subtractor/    # 4-bit structural adder & subtractor
-│   └── combinational-logic/        # 4-function combinational logic
-└── docs/assets/                    # Cropped waveform & board verification PNGs
+├── projects/                       # 5 self-contained FPGA projects (rtl/, tb/, xdc/, reports/)
+└── docs/assets/                    # Custom banners, benchmark charts, waveforms & board photos
 ```
 
----
-
-## Visual Verification
-
-| 8×8 Signed Multiplier | 60-Bit Adders (`tb_top60`) | Nexys A7-100T Board |
-| :---: | :---: | :---: |
-| ![Multiplier Waveform](docs/assets/lab5_multiplier_waveform.png) | ![60-Bit Adders Waveform](docs/assets/lab4_top60_waveform.png) | ![Board Demo](docs/assets/lab5_board_demo.png) |
+</details>
