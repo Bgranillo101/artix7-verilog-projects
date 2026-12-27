@@ -3,8 +3,8 @@
 module multiplier_board_top #(parameter DB = 20) (
     input CLK100MHZ, 
     input [15:0] SW, 
-    input BTNC,            //start
-    input BTNU,            //end
+    input BTNC,            // start
+    input BTNU,            // synchronous reset
     output [15:0] LED,
     output LED16_R,        //busy
     output LED16_G,        //done
@@ -25,7 +25,7 @@ wire start_pulse = btnc_db & ~btnc_prev;
 
 wire core_reset = btnu_db | por;
 
-reg [15:0] sw_meta = 16'd0, sw_sync = 16'd0;
+(* ASYNC_REG = "TRUE" *) reg [15:0] sw_meta = 16'd0, sw_sync = 16'd0;
 always @(posedge CLK100MHZ) begin
     sw_meta <= SW;
     sw_sync <= sw_meta;

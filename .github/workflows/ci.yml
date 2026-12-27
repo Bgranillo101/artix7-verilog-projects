@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [ main ]
 
+permissions:
+  contents: read
+
 jobs:
   sim:
     runs-on: ubuntu-latest
@@ -13,11 +16,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install Icarus Verilog
-        run: sudo apt-get update && sudo apt-get install -y iverilog
+      - name: Install Icarus Verilog & Verilator
+        run: sudo apt-get update && sudo apt-get install -y iverilog verilator
 
-      - name: Run lint (iverilog -Wall)
+      - name: Run iverilog -Wall lint across all RTL and testbenches
         run: make lint
 
-      - name: Run all 14 testbenches
-        run: make test
+      - name: Run Verilator static lint
+        run: make lint-verilator
+
+      - name: Run all 15 self-checking testbenches
+        run: timeout 120 make test

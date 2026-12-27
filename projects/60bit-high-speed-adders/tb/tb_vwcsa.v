@@ -91,19 +91,39 @@ module vwcsa_check #(parameter N = 8) (output reg done, output reg [31:0] errors
 endmodule
 
 
-module tb_vwcsa; 
-    wire d4, d9, d15, d30, d60, d130;
-    wire [31:0] e4, e9, e15, e30, e60, e130;
-    vwcsa_check #(.N(4)) t4 (.done(d4), .errors(e4));
-    vwcsa_check #(.N(9)) t9 (.done(d9), .errors(e9));
-    vwcsa_check #(.N(15)) t15 (.done(d15), .errors(e15));
-    vwcsa_check #(.N(30)) t30 (.done(d30), .errors(e30));
-    vwcsa_check #(.N(60)) t60 (.done(d60), .errors(e60));
+module tb_vwcsa;
+    wire d4, d9, d15, d16, d30, d60, d64, d130;
+    wire [31:0] e4, e9, e15, e16, e30, e60, e64, e130;
+
+    vwcsa_check #(.N(4))   t4   (.done(d4),   .errors(e4));
+    vwcsa_check #(.N(9))   t9   (.done(d9),   .errors(e9));
+    vwcsa_check #(.N(15))  t15  (.done(d15),  .errors(e15));
+    vwcsa_check #(.N(16))  t16  (.done(d16),  .errors(e16));
+    vwcsa_check #(.N(30))  t30  (.done(d30),  .errors(e30));
+    vwcsa_check #(.N(60))  t60  (.done(d60),  .errors(e60));
+    vwcsa_check #(.N(64))  t64  (.done(d64),  .errors(e64));
     vwcsa_check #(.N(130)) t130 (.done(d130), .errors(e130));
+
+`ifdef DUMP_VCD
     initial begin
-        wait (d4 & d9 & d15 & d30 & d60 & d130);
-        if (e4+e9+e15+e30+e60+e130 == 0) $display("==== VWCSA FINAL: PASS ====");
-        else $display("==== VWCSA FINAL: FAIL ====");
+        $dumpfile("tb_vwcsa.vcd");
+        $dumpvars(0, tb_vwcsa);
+    end
+`endif
+
+    initial begin
+        wait (d4 & d9 & d15 & d16 & d30 & d60 & d64 & d130);
+        if (e4 + e9 + e15 + e16 + e30 + e60 + e64 + e130 == 0) begin
+            $display("==== VWCSA FINAL: PASS ====");
+        end else begin
+            $display("==== VWCSA FINAL: FAIL ====");
+            $fatal(1, "tb_vwcsa failed");
+        end
         $finish;
+    end
+
+    initial begin
+        #10_000_000;
+        $fatal(1, "tb_vwcsa TIMEOUT");
     end
 endmodule

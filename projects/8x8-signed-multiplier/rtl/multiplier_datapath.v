@@ -19,10 +19,8 @@ module multiplier_datapath (
     reg [2:0]  count;
     reg        neg;
 
-    wire [8:0] a9    = {A[7], A};
-    wire [8:0] b9    = {B[7], B};
-    wire [8:0] a_mag = A[7] ? (~a9 + 9'd1) : a9;
-    wire [8:0] b_mag = B[7] ? (~b9 + 9'd1) : b9;
+    wire [7:0] a_mag = A[7] ? (~A + 8'd1) : A;
+    wire [7:0] b_mag = B[7] ? (~B + 8'd1) : B;
 
     wire [15:0] acc_sum  = ACC + M;
     wire [15:0] acc_next = add ? acc_sum : ACC;
@@ -38,8 +36,8 @@ module multiplier_datapath (
         end
         else begin
             if (load) begin
-                M     <= {8'd0, a_mag[7:0]};
-                Q     <= b_mag[7:0];
+                M     <= {8'd0, a_mag};
+                Q     <= b_mag;
                 ACC   <= 16'd0;
                 count <= 3'd0;
                 neg   <= A[7] ^ B[7];

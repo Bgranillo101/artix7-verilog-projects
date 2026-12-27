@@ -84,19 +84,40 @@ module cba_check #(parameter N = 8) (output reg done, output reg [31:0] errors);
 endmodule
 
 
-module tb_cba; 
-    wire d4, d8, d16, d32, d64, d128;
-    wire [31:0] e4, e8, e16, e32, e64, e128;
-    cba_check #(.N(4)) t4 (.done(d4), .errors(e4));
-    cba_check #(.N(8)) t8 (.done(d8), .errors(e8));
-    cba_check #(.N(16)) t16 (.done(d16), .errors(e16));
-    cba_check #(.N(32)) t32 (.done(d32), .errors(e32));
-    cba_check #(.N(64)) t64 (.done(d64), .errors(e64));
+module tb_cba;
+    wire d4, d7, d8, d13, d16, d32, d60, d64, d128;
+    wire [31:0] e4, e7, e8, e13, e16, e32, e60, e64, e128;
+
+    cba_check #(.N(4))   t4   (.done(d4),   .errors(e4));
+    cba_check #(.N(7))   t7   (.done(d7),   .errors(e7));
+    cba_check #(.N(8))   t8   (.done(d8),   .errors(e8));
+    cba_check #(.N(13))  t13  (.done(d13),  .errors(e13));
+    cba_check #(.N(16))  t16  (.done(d16),  .errors(e16));
+    cba_check #(.N(32))  t32  (.done(d32),  .errors(e32));
+    cba_check #(.N(60))  t60  (.done(d60),  .errors(e60));
+    cba_check #(.N(64))  t64  (.done(d64),  .errors(e64));
     cba_check #(.N(128)) t128 (.done(d128), .errors(e128));
+
+`ifdef DUMP_VCD
     initial begin
-        wait (d4 & d8 & d16 & d32 & d64 & d128);
-        if (e4+e8+e16+e32+e64+e128 == 0) $display("==== CBA FINAL: PASS ====");
-        else $display("==== CBA FINAL: FAIL ====");
+        $dumpfile("tb_cba.vcd");
+        $dumpvars(0, tb_cba);
+    end
+`endif
+
+    initial begin
+        wait (d4 & d7 & d8 & d13 & d16 & d32 & d60 & d64 & d128);
+        if (e4 + e7 + e8 + e13 + e16 + e32 + e60 + e64 + e128 == 0) begin
+            $display("==== CBA FINAL: PASS ====");
+        end else begin
+            $display("==== CBA FINAL: FAIL ====");
+            $fatal(1, "tb_cba failed");
+        end
         $finish;
+    end
+
+    initial begin
+        #10_000_000;
+        $fatal(1, "tb_cba TIMEOUT");
     end
 endmodule

@@ -2,7 +2,7 @@
 
 // Parking meter datapath: 10-bit saturating counter (0..999) with RCA or CLA adder
 module datapath #(parameter USE_CLA = 0) (
-    input            clk100Mhz,
+    input            clk,
     input            rst,
     input            add_en,
     input            load15,
@@ -29,7 +29,7 @@ module datapath #(parameter USE_CLA = 0) (
 
     assign zero = (count == 10'd0);
 
-    always @(posedge clk100Mhz) begin
+    always @(posedge clk) begin
         if (rst) begin
             count <= 10'd0;
             oflow <= 1'b0;

@@ -41,4 +41,16 @@ module tb_subtractor_4bit;
         $finish;
     end
 
+`ifdef DUMP_VCD
+    initial begin
+        $dumpfile("tb_subtractor_4bit.vcd");
+        $dumpvars(0, tb_subtractor_4bit);
+    end
+`endif
+
+    initial begin
+        #100_000;
+        $fatal(1, "tb_subtractor_4bit TIMEOUT");
+    end
+
 endmodule

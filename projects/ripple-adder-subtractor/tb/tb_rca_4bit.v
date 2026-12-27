@@ -41,4 +41,16 @@ module tb_rca_4bit;
         $finish;
     end
 
+`ifdef DUMP_VCD
+    initial begin
+        $dumpfile("tb_rca_4bit.vcd");
+        $dumpvars(0, tb_rca_4bit);
+    end
+`endif
+
+    initial begin
+        #100_000;
+        $fatal(1, "tb_rca_4bit TIMEOUT");
+    end
+
 endmodule

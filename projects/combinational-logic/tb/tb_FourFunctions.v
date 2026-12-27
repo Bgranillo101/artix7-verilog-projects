@@ -45,4 +45,16 @@ module tb_FourFunctions;
         $finish;
     end
 
+`ifdef DUMP_VCD
+    initial begin
+        $dumpfile("tb_FourFunctions.vcd");
+        $dumpvars(0, tb_FourFunctions);
+    end
+`endif
+
+    initial begin
+        #10_000;
+        $fatal(1, "tb_FourFunctions TIMEOUT");
+    end
+
 endmodule

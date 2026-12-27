@@ -6,7 +6,7 @@ module bcd_seven_1digit(
     output reg [7:1] seven
 );
 
-    always @(bcd) begin
+    always @(*) begin
         case (bcd)
             4'd0:    seven = 7'b1000000;
             4'd1:    seven = 7'b1111001;
@@ -18,14 +18,13 @@ module bcd_seven_1digit(
             4'd7:    seven = 7'b1111000;
             4'd8:    seven = 7'b0000000;
             4'd9:    seven = 7'b0011000;
-            4'd10:   seven = 7'b1110111;
             default: seven = 7'b1111111;
         endcase
     end
 
 endmodule
 
-// Multiplexed 4-digit active-low 7-segment display driver
+// Multiplexed 3-digit active-low 7-segment display driver (anodes[7:3] off)
 module sevenseg #(parameter REFRESH = 100_000) (
     input             clk,
     input             rst,
@@ -36,21 +35,23 @@ module sevenseg #(parameter REFRESH = 100_000) (
     output            DP
 );
 
-    reg [16:0] cnt;
-    reg [1:0]  sel;
-    reg [3:0]  digit;
+    localparam integer CNT_W = (REFRESH > 1) ? $clog2(REFRESH) : 1;
+
+    reg [CNT_W-1:0] cnt;
+    reg [1:0]       sel;
+    reg [3:0]       digit;
 
     assign DP = 1'b1;
 
     always @(posedge clk) begin
         if (rst) begin
-            cnt <= 17'd0;
+            cnt <= {CNT_W{1'b0}};
             sel <= 2'd0;
         end else if (cnt == REFRESH - 1) begin
-            cnt <= 17'd0;
+            cnt <= {CNT_W{1'b0}};
             sel <= (sel == 2'd3) ? 2'd0 : sel + 2'd1;
         end else begin
-            cnt <= cnt + 17'd1;
+            cnt <= cnt + {{(CNT_W-1){1'b0}}, 1'b1};
         end
     end
 
@@ -61,7 +62,8 @@ module sevenseg #(parameter REFRESH = 100_000) (
             2'd0: anode[0] = 1'b0;
             2'd1: begin anode[1] = 1'b0; digit = bcd[7:4]; end
             2'd2: begin anode[2] = 1'b0; digit = bcd[11:8]; end
-            2'd3: begin anode[3] = 1'b0; digit = 4'd0; end
+            2'd3: begin anode[3] = 1'b1; digit = 4'd0; end
+            default: anode = 8'b1111_1111;
         endcase
         if (blank)
             anode = 8'b1111_1111;

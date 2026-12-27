@@ -170,22 +170,37 @@ module tb_signed_multiplier;
         $display(" Arithmetic errors  : %0d", arith_err);
         $display(" Protocol errors    : %0d", proto_err);
         $display(" Timeout errors     : %0d", timeout_err);
-        if (arith_err == 0 && proto_err == 0 && timeout_err == 0)
+        if (arith_err == 0 && proto_err == 0 && timeout_err == 0) begin
             $display(" RESULT: PASS");
-        else
+        end else begin
             $display(" RESULT: FAIL");
+            $fatal(1, "tb_signed_multiplier failed");
+        end
         $display("==================================================");
         $finish;
     end
 
+`ifdef DUMP_VCD
+    initial begin
+        $dumpfile("tb_signed_multiplier.vcd");
+        $dumpvars(0, tb_signed_multiplier);
+    end
+`endif
+
     task mult_with_interference;
+        integer w;
         begin
             @(negedge clk); A = 13; B = 7; start = 1;
             @(negedge clk); start = 0;
             repeat (2) @(negedge clk);
             A = 100; B = -50; start = 1;
             @(negedge clk); start = 0;
-            while (state !== 2) @(negedge clk);
+            w = 0;
+            while (state !== 2) begin
+                @(negedge clk);
+                w = w + 1;
+                if (w > 30) $fatal(1, "mult_with_interference TIMEOUT");
+            end
             start = 1;
             @(posedge clk); #1;
             @(negedge clk); start = 0;
@@ -202,6 +217,6 @@ module tb_signed_multiplier;
     initial begin
         #50_000_000;
         $display("GLOBAL TIMEOUT: RESULT: FAIL");
-        $finish;
+        $fatal(1, "tb_signed_multiplier GLOBAL TIMEOUT");
     end
 endmodule

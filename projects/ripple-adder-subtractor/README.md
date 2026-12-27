@@ -1,4 +1,6 @@
-# Lab 2: 4-Bit Ripple-Carry Adder & Subtractor
+# 4-Bit Ripple-Carry Adder & Subtractor
+
+[← Back to Repository Root](../../README.md)
 
 Structural 4-bit ripple-carry adder (`rca_4bit`) and 4-bit ripple-borrow subtractor (`subtractor_4bit`) targeting the Digilent Nexys A7-100T (`xc7a100tcsg324-1`).
 
@@ -22,22 +24,9 @@ Structural 4-bit ripple-carry adder (`rca_4bit`) and 4-bit ripple-borrow subtrac
 Both modules include exhaustive 512-vector self-checking testbenches (`16 × 16 × 2` combinations):
 
 ```bash
-# 4-bit Ripple-Carry Adder
-iverilog -o /tmp/tb_rca.vvp \
-  common/rtl/full_adder.v \
-  projects/ripple-adder-subtractor/rtl/rca_4bit.v \
-  projects/ripple-adder-subtractor/tb/tb_rca_4bit.v && vvp /tmp/tb_rca.vvp
-
-# 4-bit Subtractor
-iverilog -o /tmp/tb_sub.vvp \
-  projects/ripple-adder-subtractor/rtl/full_subtractor.v \
-  projects/ripple-adder-subtractor/rtl/subtractor_4bit.v \
-  projects/ripple-adder-subtractor/tb/tb_subtractor_4bit.v && vvp /tmp/tb_sub.vvp
+make test-adder-subtractor
 ```
 
 Vivado TCL scripts (`tb/rca_4bit_sim.tcl`, `tb/subtractor_4bit_sim.tcl`) are also included.
 
-## Waveforms & Board Demo
-
-![Lab 2 RCA Waveform](../../docs/assets/lab2_rca_waveform.png)
-![Lab 2 Board Demo](../../docs/assets/lab2_board_demo.png)
+![4-Bit Ripple Adder and Subtractor](../../docs/assets/arch_adder_subtractor.png)

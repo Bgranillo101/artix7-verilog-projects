@@ -86,11 +86,16 @@ module tb_board_top;
         bouncy_press(1, 40);
         check(LED === 16'h0000 && LED16_G === 0 && ops == 4, "reset -> LED=0000, done_flag=0");
 
+        check(saw_busy === 1'b1 && LED16_R === 1'b0, "busy LED16_R asserted and cleared");
         $display("==================================================");
         $display(" Checks: %0d   Errors: %0d   Ops: %0d   Start pulses: %0d",
                  checks, errors, ops, pulses);
-        if (errors == 0) $display(" RESULT: PASS");
-        else             $display(" RESULT: FAIL");
+        if (errors == 0) begin
+            $display(" RESULT: PASS");
+        end else begin
+            $display(" RESULT: FAIL");
+            $fatal(1, "tb_board_top failed");
+        end
         $display("==================================================");
         $finish;
     end
@@ -103,9 +108,20 @@ module tb_board_top;
         prev_sp <= start_pulse;
     end
 
+    // Check busy LED16_R asserts mid-operation and clears on completion
+    reg saw_busy = 1'b0;
+    always @(posedge CLK100MHZ) if (LED16_R) saw_busy <= 1'b1;
+
     initial begin
         #200_000;
         $display("TIMEOUT: RESULT: FAIL");
-        $finish;
+        $fatal(1, "tb_board_top TIMEOUT");
     end
+
+`ifdef DUMP_VCD
+    initial begin
+        $dumpfile("tb_board_top.vcd");
+        $dumpvars(0, tb_board_top);
+    end
+`endif
 endmodule

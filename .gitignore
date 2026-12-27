@@ -12,6 +12,7 @@
 *.vvp
 *.vcd
 a.out
+build/
 .Xil/
 *.runs/
 *.sim/

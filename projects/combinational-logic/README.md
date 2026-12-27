@@ -1,4 +1,6 @@
-# Lab 1: Combinational Logic (`FourFunctions`)
+# Combinational Logic (`FourFunctions`)
+
+[← Back to Repository Root](../../README.md)
 
 Four-output combinational logic circuit implemented on the Digilent Nexys A7-100T (`xc7a100tcsg324-1`).
 
@@ -23,16 +25,12 @@ Four-output combinational logic circuit implemented on the Digilent Nexys A7-100
 
 ## Simulation
 
-Run the exhaustive 8-vector self-checking testbench with `iverilog`:
+Run the exhaustive 8-vector self-checking testbench with `make test-combinational`:
 
 ```bash
-iverilog -o /tmp/tb_ff.vvp \
-  projects/combinational-logic/rtl/FourFunctions.v \
-  projects/combinational-logic/tb/tb_FourFunctions.v && vvp /tmp/tb_ff.vvp
+make test-combinational
 ```
 
 For Vivado simulator, source `tb/FourFunctions_sim.tcl`.
 
-## Hardware Verification
-
-![Lab 1 Board and Vivado](../../docs/assets/lab1_board_and_vivado.png)
+![FourFunctions Combinational Logic](../../docs/assets/arch_combinational_logic.png)
