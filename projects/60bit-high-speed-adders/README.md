@@ -52,4 +52,4 @@ iverilog -Wall -g2005 -s tb_top60 -o /tmp/tb4_top60.vvp \
 
 ## Waveforms
 
-![60-Bit Top60 Waveform](../../docs/assets/lab4_top60_waveform.png)
+![60-Bit Top60 Waveform](../../docs/assets/top60_waveform.png)

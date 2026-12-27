@@ -41,4 +41,4 @@ make test-multiplier
 
 ## Waveforms
 
-![Multiplier Waveform](../../docs/assets/lab5_multiplier_waveform.png)
+![Multiplier Waveform](../../docs/assets/multiplier_waveform.png)

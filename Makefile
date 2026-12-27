@@ -31,8 +31,7 @@ L5_CORE := projects/8x8-signed-multiplier/rtl/multiplier_controller.v \
 L5_TOP  := common/rtl/debouncer.v $(L5_CORE) projects/8x8-signed-multiplier/rtl/multiplier_board_top.v
 
 .PHONY: all test lint lint-verilator clean \
-        test-combinational test-adder-subtractor test-parking-meter test-adders60 test-multiplier \
-        test-lab1 test-lab2 test-lab3 test-lab4 test-lab5
+        test-combinational test-adder-subtractor test-parking-meter test-adders60 test-multiplier
 
 all: lint test
 
@@ -112,12 +111,6 @@ test-multiplier: $(BUILD)
 	$(VVP) $(BUILD)/tb5_core.vvp
 	$(IVERILOG) $(VFLAGS) -s tb_board_top -o $(BUILD)/tb5_top.vvp $(L5_TOP) projects/8x8-signed-multiplier/tb/tb_board_top.v
 	$(VVP) $(BUILD)/tb5_top.vvp
-
-test-lab1: test-combinational
-test-lab2: test-adder-subtractor
-test-lab3: test-parking-meter
-test-lab4: test-adders60
-test-lab5: test-multiplier
 
 clean:
 	rm -rf $(BUILD)

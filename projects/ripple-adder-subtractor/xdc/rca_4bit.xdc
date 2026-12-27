@@ -1,4 +1,4 @@
-## Digilent Nexys A7-100T Constraints for rca_4bit (Lab 2)
+## Digilent Nexys A7-100T Constraints for rca_4bit
 
 ## Switches
 set_property -dict { PACKAGE_PIN J15   IOSTANDARD LVCMOS33 } [get_ports { B[0] }]; #IO_L24N_T3_RS0_15 Sch=sw[0]

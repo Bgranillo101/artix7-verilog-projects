@@ -1,4 +1,4 @@
-## Digilent Nexys A7-100T Constraints for FourFunctions (Lab 1)
+## Digilent Nexys A7-100T Constraints for FourFunctions
 
 ## Switches: SW[0:2] -> A, B, C
 set_property -dict { PACKAGE_PIN J15   IOSTANDARD LVCMOS33 } [get_ports { A }]; #IO_L24N_T3_RS0_15 Sch=sw[0]

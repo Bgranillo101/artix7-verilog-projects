@@ -107,7 +107,7 @@ module tb_signed_multiplier;
         directed(-13, 7);
         @(posedge clk); #3 trace = 0;
 
-        $display("--- Table 4 directed checks ---");
+        $display("--- Directed corner-case checks ---");
         directed(0, 0);       directed(0, -128);   directed(1, -128);
         directed(-1, -128);   directed(13, 7);     directed(-13, 7);
         directed(13, -7);     directed(-13, -7);   directed(127, 127);

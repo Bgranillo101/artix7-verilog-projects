@@ -1,6 +1,6 @@
 `timescale 1ns / 1ps
 
-// Reconstructed from CSE 320 Lab 1 report simulation waveform
+// Four-output combinational logic circuit (O1..O4)
 module FourFunctions(
     input  A,
     input  B,

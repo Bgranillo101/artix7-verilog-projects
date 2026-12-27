@@ -69,7 +69,7 @@ Four-output Boolean logic circuit mapping 3 board switches (`SW[2:0]`) directly 
 
 | Multiplier Simulation (`tb_signed_multiplier`) | 60-Bit Adders (`tb_top60`) |
 | :---: | :---: |
-| ![Multiplier Waveform](docs/assets/lab5_multiplier_waveform.png) | ![60-Bit Adders Waveform](docs/assets/lab4_top60_waveform.png) |
+| ![Multiplier Waveform](docs/assets/multiplier_waveform.png) | ![60-Bit Adders Waveform](docs/assets/top60_waveform.png) |
 
 ---
 
@@ -106,6 +106,6 @@ vivado -mode batch -source scripts/vivado_build.tcl \
   projects/60bit-high-speed-adders/rtl/vwcsa_top60.v
 ```
 
-**Team Attribution:** Originally developed as collaborative FPGA coursework (Brandon Granillo, Alexis Zarate, Ashton Grant) and subsequently refactored, bug-fixed, standardized, and equipped with automated CI/self-checking verification in this repository.
+**Attribution:** Originally started as a collaborative hardware project and independently refactored, bug-fixed, standardized, and equipped with automated CI and self-checking verification in this repository.
 
 </details>
