@@ -1,0 +1,82 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
+| Date         : Wed Nov 18 17:06:36 2026
+| Host         : EN4230766-215 running 64-bit major release  (build 9200)
+| Command      : report_timing -max_paths 1 -nworst 1 -delay_type max -input_pins -file worst_setup_path.vwcsa60.rpt
+| Design       : vwcsa_top60
+| Device       : 7a100t-csg324
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             3.118ns  (required time - arrival time)
+  Source:                 a_r_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            Sum_reg[46]/D
+                            (rising edge-triggered cell FDRE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        6.736ns  (logic 1.592ns (23.634%)  route 5.144ns (76.366%))
+  Logic Levels:           6  (LUT5=3 LUT6=3)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=181, unset)          0.973     0.973    clk
+    SLICE_X24Y43         FDRE                                         r  a_r_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X24Y43         FDRE (Prop_fdre_C_Q)         0.456     1.429 r  a_r_reg[2]/Q
+                         net (fo=3, routed)           0.883     2.312    a_r[2]
+    SLICE_X24Y43                                                      r  Sum[3]_i_3/I1
+    SLICE_X24Y43         LUT6 (Prop_lut6_I1_O)        0.124     2.436 r  Sum[3]_i_3/O
+                         net (fo=2, routed)           0.599     3.035    adder/stage[0].u/add0/c_3
+    SLICE_X23Y43                                                      r  Sum[8]_i_3/I4
+    SLICE_X23Y43         LUT5 (Prop_lut5_I4_O)        0.118     3.153 r  Sum[8]_i_3/O
+                         net (fo=7, routed)           0.904     4.057    adder/c_1
+    SLICE_X19Y44                                                      r  Sum[21]_i_3/I2
+    SLICE_X19Y44         LUT6 (Prop_lut6_I2_O)        0.326     4.383 r  Sum[21]_i_3/O
+                         net (fo=9, routed)           0.736     5.119    adder/c_3
+    SLICE_X17Y42                                                      r  Sum[38]_i_3/I2
+    SLICE_X17Y42         LUT6 (Prop_lut6_I2_O)        0.124     5.243 r  Sum[38]_i_3/O
+                         net (fo=11, routed)          0.844     6.087    adder/c_5
+    SLICE_X14Y40                                                      r  Sum[48]_i_3/I1
+    SLICE_X14Y40         LUT5 (Prop_lut5_I1_O)        0.116     6.203 r  Sum[48]_i_3/O
+                         net (fo=10, routed)          0.610     6.813    adder/c_6
+    SLICE_X16Y40                                                      r  Sum[46]_i_1/I1
+    SLICE_X16Y40         LUT5 (Prop_lut5_I1_O)        0.328     7.141 r  Sum[46]_i_1/O
+                         net (fo=1, routed)           0.568     7.709    sum_w__0[46]
+    SLICE_X16Y40         FDRE                                         r  Sum_reg[46]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=181, unset)          0.924    10.924    clk
+    SLICE_X16Y40         FDRE                                         r  Sum_reg[46]/C
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+    SLICE_X16Y40         FDRE (Setup_fdre_C_D)       -0.062    10.827    Sum_reg[46]
+  -------------------------------------------------------------------
+                         required time                         10.827    
+                         arrival time                          -7.709    
+  -------------------------------------------------------------------
+                         slack                                  3.118    
+
+
+
+

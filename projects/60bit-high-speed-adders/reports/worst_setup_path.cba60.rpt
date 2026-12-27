@@ -1,0 +1,133 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
+| Date         : Wed Nov 18 17:00:04 2026
+| Host         : EN4230766-215 running 64-bit major release  (build 9200)
+| Command      : report_timing -max_paths 1 -nworst 1 -delay_type max -input_pins -file worst_setup_path.cba60.rpt
+| Design       : cba_top60
+| Device       : 7a100t-csg324
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -0.278ns  (required time - arrival time)
+  Source:                 a_r_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            Cout_reg/D
+                            (rising edge-triggered cell FDRE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        10.223ns  (logic 3.308ns (32.357%)  route 6.915ns (67.643%))
+  Logic Levels:           23  (LUT5=2 LUT6=21)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=181, unset)          0.973     0.973    clk
+    SLICE_X27Y45         FDRE                                         r  a_r_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X27Y45         FDRE (Prop_fdre_C_Q)         0.456     1.429 r  a_r_reg[0]/Q
+                         net (fo=3, routed)           0.667     2.096    a_r[0]
+    SLICE_X27Y45                                                      r  Sum[3]_i_2/I0
+    SLICE_X27Y45         LUT5 (Prop_lut5_I0_O)        0.124     2.220 f  Sum[3]_i_2/O
+                         net (fo=4, routed)           0.310     2.530    Sum[3]_i_2_n_0
+    SLICE_X24Y45                                                      f  Sum[12]_i_6/I5
+    SLICE_X24Y45         LUT6 (Prop_lut6_I5_O)        0.124     2.654 r  Sum[12]_i_6/O
+                         net (fo=1, routed)           0.159     2.813    Sum[12]_i_6_n_0
+    SLICE_X24Y45                                                      r  Sum[12]_i_4/I1
+    SLICE_X24Y45         LUT6 (Prop_lut6_I1_O)        0.124     2.937 f  Sum[12]_i_4/O
+                         net (fo=2, routed)           0.314     3.251    Sum[12]_i_4_n_0
+    SLICE_X24Y43                                                      f  Sum[17]_i_6/I5
+    SLICE_X24Y43         LUT6 (Prop_lut6_I5_O)        0.124     3.375 r  Sum[17]_i_6/O
+                         net (fo=1, routed)           0.159     3.534    Sum[17]_i_6_n_0
+    SLICE_X24Y43                                                      r  Sum[17]_i_4/I1
+    SLICE_X24Y43         LUT6 (Prop_lut6_I1_O)        0.124     3.658 f  Sum[17]_i_4/O
+                         net (fo=2, routed)           0.173     3.831    Sum[17]_i_4_n_0
+    SLICE_X24Y43                                                      f  Sum[22]_i_6/I5
+    SLICE_X24Y43         LUT6 (Prop_lut6_I5_O)        0.124     3.955 r  Sum[22]_i_6/O
+                         net (fo=1, routed)           0.287     4.242    Sum[22]_i_6_n_0
+    SLICE_X27Y43                                                      r  Sum[22]_i_4/I1
+    SLICE_X27Y43         LUT6 (Prop_lut6_I1_O)        0.124     4.366 f  Sum[22]_i_4/O
+                         net (fo=2, routed)           0.294     4.660    Sum[22]_i_4_n_0
+    SLICE_X25Y43                                                      f  Sum[27]_i_6/I5
+    SLICE_X25Y43         LUT6 (Prop_lut6_I5_O)        0.124     4.784 r  Sum[27]_i_6/O
+                         net (fo=1, routed)           0.283     5.067    Sum[27]_i_6_n_0
+    SLICE_X27Y43                                                      r  Sum[27]_i_4/I1
+    SLICE_X27Y43         LUT6 (Prop_lut6_I1_O)        0.124     5.191 f  Sum[27]_i_4/O
+                         net (fo=2, routed)           0.164     5.355    Sum[27]_i_4_n_0
+    SLICE_X27Y43                                                      f  Sum[32]_i_6/I5
+    SLICE_X27Y43         LUT6 (Prop_lut6_I5_O)        0.124     5.479 r  Sum[32]_i_6/O
+                         net (fo=1, routed)           0.452     5.931    Sum[32]_i_6_n_0
+    SLICE_X22Y42                                                      r  Sum[32]_i_4/I1
+    SLICE_X22Y42         LUT6 (Prop_lut6_I1_O)        0.124     6.055 f  Sum[32]_i_4/O
+                         net (fo=2, routed)           0.173     6.229    Sum[32]_i_4_n_0
+    SLICE_X22Y42                                                      f  Sum[37]_i_6/I5
+    SLICE_X22Y42         LUT6 (Prop_lut6_I5_O)        0.124     6.353 r  Sum[37]_i_6/O
+                         net (fo=1, routed)           0.285     6.638    Sum[37]_i_6_n_0
+    SLICE_X21Y42                                                      r  Sum[37]_i_4/I1
+    SLICE_X21Y42         LUT6 (Prop_lut6_I1_O)        0.124     6.762 f  Sum[37]_i_4/O
+                         net (fo=2, routed)           0.302     7.064    Sum[37]_i_4_n_0
+    SLICE_X21Y41                                                      f  Sum[42]_i_6/I5
+    SLICE_X21Y41         LUT6 (Prop_lut6_I5_O)        0.124     7.188 r  Sum[42]_i_6/O
+                         net (fo=1, routed)           0.306     7.494    Sum[42]_i_6_n_0
+    SLICE_X24Y41                                                      r  Sum[42]_i_4/I1
+    SLICE_X24Y41         LUT6 (Prop_lut6_I1_O)        0.124     7.618 f  Sum[42]_i_4/O
+                         net (fo=2, routed)           0.294     7.911    Sum[42]_i_4_n_0
+    SLICE_X27Y41                                                      f  Sum[47]_i_6/I5
+    SLICE_X27Y41         LUT6 (Prop_lut6_I5_O)        0.124     8.035 r  Sum[47]_i_6/O
+                         net (fo=1, routed)           0.292     8.327    Sum[47]_i_6_n_0
+    SLICE_X24Y41                                                      r  Sum[47]_i_4/I1
+    SLICE_X24Y41         LUT6 (Prop_lut6_I1_O)        0.124     8.451 f  Sum[47]_i_4/O
+                         net (fo=2, routed)           0.173     8.624    Sum[47]_i_4_n_0
+    SLICE_X24Y41                                                      f  Sum[52]_i_6/I5
+    SLICE_X24Y41         LUT6 (Prop_lut6_I5_O)        0.124     8.748 r  Sum[52]_i_6/O
+                         net (fo=1, routed)           0.300     9.049    Sum[52]_i_6_n_0
+    SLICE_X23Y41                                                      r  Sum[52]_i_4/I1
+    SLICE_X23Y41         LUT6 (Prop_lut6_I1_O)        0.124     9.173 f  Sum[52]_i_4/O
+                         net (fo=2, routed)           0.314     9.487    Sum[52]_i_4_n_0
+    SLICE_X22Y39                                                      f  Sum[59]_i_7/I5
+    SLICE_X22Y39         LUT6 (Prop_lut6_I5_O)        0.124     9.611 r  Sum[59]_i_7/O
+                         net (fo=1, routed)           0.292     9.903    Sum[59]_i_7_n_0
+    SLICE_X23Y40                                                      r  Sum[59]_i_5/I1
+    SLICE_X23Y40         LUT6 (Prop_lut6_I1_O)        0.124    10.027 f  Sum[59]_i_5/O
+                         net (fo=1, routed)           0.495    10.522    Sum[59]_i_5_n_0
+    SLICE_X20Y41                                                      f  Sum[59]_i_2_comp_1/I4
+    SLICE_X20Y41         LUT6 (Prop_lut6_I4_O)        0.124    10.646 f  Sum[59]_i_2_comp_1/O
+                         net (fo=2, routed)           0.426    11.072    Sum[59]_i_2_n_0
+    SLICE_X20Y41                                                      f  Cout_i_1/I0
+    SLICE_X20Y41         LUT5 (Prop_lut5_I0_O)        0.124    11.196 r  Cout_i_1/O
+                         net (fo=1, routed)           0.000    11.196    cout_w
+    SLICE_X20Y41         FDRE                                         r  Cout_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=181, unset)          0.924    10.924    clk
+    SLICE_X20Y41         FDRE                                         r  Cout_reg/C
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+    SLICE_X20Y41         FDRE (Setup_fdre_C_D)        0.029    10.918    Cout_reg
+  -------------------------------------------------------------------
+                         required time                         10.918    
+                         arrival time                         -11.196    
+  -------------------------------------------------------------------
+                         slack                                 -0.278    
+
+
+
+

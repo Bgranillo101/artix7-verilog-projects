@@ -1,0 +1,30 @@
+# Vivado build & simulation artifacts
+*.bit
+*.bin
+*.ltx
+*.mcs
+*.prm
+*.jou
+*.log
+*.str
+*.dcp
+*.xci
+*.vvp
+*.vcd
+a.out
+.Xil/
+*.runs/
+*.sim/
+*.cache/
+*.hw/
+*.ip_user_files/
+*.gen/
+*.srcs/
+
+# macOS / Editor
+.DS_Store
+._*
+__MACOSX/
+*.swp
+*~
+.vscode/
